@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Praktikum: Responsive Design (Flexbox + Grid + Media Queries)</title>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div class="wrapper">
+        <div class="page">
+            <div class="navbar">
+                <div class="logo">
+                    <h4>Logo</h4>
+                </div>
+                
+                <nav class="nav-links">
+                    <ul class="menu-utama">
+                        <li class="menu-item"><a href="#">Home</a></li>
+                        <li class="menu-item has-sub-menu"><a href="#">Info</a>
+                            <ul class="submenu">
+                                <li><a href="#">Schedule</a></li>
+                                <li><a href="#">Championship</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="header">
+                <h1 id="pageTitle">Formula 1: Race with Grace </h1>
+                <p>From roaring engines to legendary rivalries, Formula 1 represents the ultimate combination 
+        of speed, technology, and human precision. Experience the thrill of every corner and the 
+        story behind every victory.</p>
+            </div>
+            
+            <div class="main">
+                <!-- Card 1 -->
+                <article class="card">
+                    <div class="thumb" role="img" aria-label="Gambar pemandangan 1">
+                        <img alt="F1 Cars" src=https://i.pinimg.com/1200x/4f/7f/5f/4f7f5f94bc53fb76e534df84195d4820.jpg>
+                    </div>
+                        <h3>Teams</h3>
+                        <p>Discover the top constructors — from Ferrari to McLaren — pushing the limits of design and performance.</p>
+                </article>
+
+        <!-- Card 2 -->
+                <article class="card">
+                    <div class="thumb" role="img" aria-label="Gambar pemandangan 2">
+                        <img alt="F1 Drivers Picture" src=https://i.pinimg.com/736x/8c/f6/8c/8cf68c0b6e88f7c3a8acac0bbade77d9.jpg>
+                    </div>
+                        <h3>Drivers</h3>
+                        <p>Meet the world’s fastest racers — those who define courage, precision, and skill on every circuit.</p>
+                </article>
+
+        <!-- Card 3 -->
+                <article class="card">
+                    <div class="thumb" role="img" aria-label="Gambar bunga">
+                        <img alt="F1 Bahrain circuit" src=https://i.pinimg.com/1200x/f7/db/a8/f7dba808671c260182dbb1eb9c652bde.jpg>
+                    </div>
+                      <h3>Races</h3>
+                  <p>Explore iconic circuits like Monaco, Silverstone, and Suzuka — where legends are made every season.</p>
+                </article>
+            </div>
+
+            <div class="sidebar">
+                <h2>2025 Championship Standings</h2>
+                <p>Current standings for drivers and constructors in the 2025 Formula 1 season.</p>
+            </div>
+
+            <div class="contact">
+                <form name="form" onsubmit="return validasi()">
+                    <label for="nama" >Name : </label>
+                    <input name="nama" id="nama" type="text"> 
+
+                    <label for="email">Email : </label>
+                    <input name="email" id="email" type="email">
+
+                    <label for="pesan">Message : </label>
+                    <textarea name="pesan" id="pesan"></textarea>
+
+                    <button>Kirim</button>
+                </form>
+            </div>
+
+            <div class="footer">
+                <p>© 2025 Praktikum Front-End — Universitas Harapan</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const menuItem = document.querySelector('.has-sub-menu');
+        menuItem.addEventListener('click', () => {
+        menuItem.classList.toggle('show');
+        });
+    </script>
+
+    <script>
+        function validasi() {
+            const nama = document.forms["form"]["nama"].value;
+            const email = document.forms["form"]["email"].value;
+            const pesan = document.forms["form"]["pesan"].value;
+            if (!nama || !email || !pesan) {
+                alert("Form harus diisi!");
+                return false;
+            }
+        }
+    </script>
+</body>
+
+</html>
